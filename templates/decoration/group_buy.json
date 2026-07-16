@@ -1,0 +1,155 @@
+{
+  "templateId": "group_buy",
+  "name": "团购拼团",
+  "scenario": "group_buy",
+  "coverImage": "cloud://replace-required/group-buy/hero.webp",
+  "summary": "适合双人同行、好友组队和拼团活动，强化真实报名动态和组队氛围。",
+  "materials": [
+    { "materialId": "mat_group_buy_hero", "role": "hero" },
+    { "materialId": "mat_common_calm_music", "role": "music" }
+  ],
+  "tradeRecommendations": [
+    { "type": "team_package", "message": "建议配置一个双人同行或 2 人组队套餐，用于承接团购转化。" },
+    { "type": "share", "message": "建议开启分享引导或红包规则，提高好友邀请转化。" }
+  ],
+  "enabled": true,
+  "sort": 4,
+  "version": 1,
+  "layout": {
+    "version": 2,
+    "showHeader": true,
+    "globalStyle": {
+      "themeColor": "#D64545",
+      "accentColor": "#FFB84D",
+      "pageBg": { "type": "color", "color": "#FFF5F2" },
+      "cardRadius": 8,
+      "componentGap": 12,
+      "fontScale": "normal",
+      "buttonStyle": "solid"
+    },
+    "floating": {
+      "music": { "enabled": true, "position": "rightTop", "defaultPlay": false },
+      "danmaku": { "enabled": true, "position": "rightTop", "defaultOn": false },
+      "toolGroup": { "enabled": true, "position": "leftMiddle", "actions": ["share", "customer_service", "back_to_top"] },
+      "benefitButton": { "enabled": "auto", "position": "rightMiddle" }
+    },
+    "components": [
+      {
+        "id": "group_title",
+        "type": "title",
+        "enabled": true,
+        "order": 1,
+        "config": {
+          "content": { "title": "{{activityName}}", "subtitle": "好友同行 · 组队更划算 · 名额有限" },
+          "style": { "background": "#FFFFFF", "textColor": "#3E1E1E", "borderRadius": 10 },
+          "data": {},
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "group_notice",
+        "type": "notice",
+        "enabled": true,
+        "order": 2,
+        "config": {
+          "content": { "mode": "scroll", "title": "组队提醒", "text": "邀请好友一起报名，优先选择 2 人同行价" },
+          "style": { "background": "#FFE3D6", "textColor": "#8B2B22", "borderRadius": 10 },
+          "data": {},
+          "behavior": { "action": "share" }
+        }
+      },
+      {
+        "id": "group_grid",
+        "type": "data_grid",
+        "enabled": true,
+        "order": 3,
+        "config": {
+          "content": { "title": "拼团热度" },
+          "style": { "background": "#FFFFFF", "textColor": "#3E1E1E", "borderRadius": 10 },
+          "data": {
+            "columns": 3,
+            "rows": 1,
+            "items": [
+              { "key": "team_price", "label": "同行价", "value": "2人", "unit": "起" },
+              "signup_count",
+              "remaining"
+            ]
+          },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "group_recent",
+        "type": "recent_signup",
+        "enabled": true,
+        "order": 4,
+        "config": {
+          "content": { "title": "组队动态" },
+          "style": { "background": "#FFFFFF", "textColor": "#3E1E1E", "borderRadius": 10 },
+          "data": { "mode": "avatar_scroll", "fillWithVirtual": true, "count": 10 },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "group_trade",
+        "type": "trade_showcase",
+        "enabled": true,
+        "order": 5,
+        "config": {
+          "content": { "title": "选择同行套餐" },
+          "style": { "background": "#FFFFFF", "textColor": "#3E1E1E", "borderRadius": 10 },
+          "data": { "source": "packages", "packageIds": [] },
+          "behavior": { "action": "signup" }
+        }
+      },
+      {
+        "id": "group_rank",
+        "type": "redpacket_rank",
+        "enabled": true,
+        "order": 6,
+        "config": {
+          "content": { "title": "邀请奖励榜", "ruleText": "邀请好友报名后可按活动规则获得奖励。" },
+          "style": { "background": "#FFFFFF", "textColor": "#3E1E1E", "borderRadius": 10 },
+          "data": { "rankType": "invite", "limit": 3, "showRule": true },
+          "behavior": { "action": "claim_redpacket" }
+        }
+      },
+      {
+        "id": "group_music",
+        "type": "music",
+        "enabled": true,
+        "order": 7,
+        "config": {
+          "content": { "title": "团购氛围音乐" },
+          "style": {},
+          "data": { "defaultOn": false, "audio": { "fileId": "cloud://replace-required/common/calm-music.mp3", "materialId": "mat_common_calm_music" } },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "group_danmaku",
+        "type": "danmaku",
+        "enabled": true,
+        "order": 8,
+        "config": {
+          "content": { "messages": ["刚刚有人邀请好友同行", "2 人同行更划算"] },
+          "style": {},
+          "data": { "defaultOn": false, "systemMessages": true, "customMessages": ["已有 {{报名人数}} 人参与组队"] },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "group_bottom",
+        "type": "bottom_signup_bar",
+        "enabled": true,
+        "order": 99,
+        "config": {
+          "content": { "buttonText": "立即组队报名" },
+          "style": { "background": "#D64545", "textColor": "#FFFFFF", "buttonColor": "#FFB84D" },
+          "data": { "source": "packages" },
+          "behavior": { "action": "signup" }
+        }
+      }
+    ]
+  }
+}

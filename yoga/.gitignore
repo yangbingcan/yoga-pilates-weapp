@@ -1,0 +1,23 @@
+# 依赖
+node_modules/
+
+# 编译输出
+dist/
+unpackage/
+
+# IDE
+.hbuilderx/
+.idea/
+.vscode/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+
+# 环境变量
+.env
+.env.local

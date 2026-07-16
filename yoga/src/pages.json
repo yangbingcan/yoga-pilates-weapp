@@ -1,0 +1,151 @@
+{
+  "globalStyle": {
+    "navigationStyle": "default",
+    "navigationBarTitleText": "瑜伽普拉提",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F6F3"
+  },
+  "easycom": {
+    "autoscan": true
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#6B8E7F",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "height": "50px",
+    "fontSize": "10px",
+    "iconWidth": "22px",
+    "spacing": "3px",
+    "list": [
+      {
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png",
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "iconPath": "static/tabbar/booking.png",
+        "selectedIconPath": "static/tabbar/booking-active.png",
+        "pagePath": "pages/booking/index",
+        "text": "约课"
+      },
+      {
+        "iconPath": "static/tabbar/booked.png",
+        "selectedIconPath": "static/tabbar/booked-active.png",
+        "pagePath": "pages/booked/index",
+        "text": "已约"
+      },
+      {
+        "iconPath": "static/tabbar/user.png",
+        "selectedIconPath": "static/tabbar/user-active.png",
+        "pagePath": "pages/user/my",
+        "text": "我的"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/booking/index",
+      "style": {
+        "navigationBarTitleText": "约课"
+      }
+    },
+    {
+      "path": "pages/booking/detail",
+      "style": {
+        "navigationBarTitleText": "课程详情"
+      }
+    },
+    {
+      "path": "pages/booking/confirm",
+      "style": {
+        "navigationBarTitleText": "预约确认"
+      }
+    },
+    {
+      "path": "pages/booked/index",
+      "style": {
+        "navigationBarTitleText": "我的预约"
+      }
+    },
+    {
+      "path": "pages/coach/list",
+      "style": {
+        "navigationBarTitleText": "教练团队"
+      }
+    },
+    {
+      "path": "pages/coach/detail",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "教练详情"
+      }
+    },
+    {
+      "path": "pages/card/list",
+      "style": {
+        "navigationBarTitleText": "会员卡课"
+      }
+    },
+    {
+      "path": "pages/card/detail",
+      "style": {
+        "navigationBarTitleText": "卡课详情"
+      }
+    },
+    {
+      "path": "pages/store/list",
+      "style": {
+        "navigationBarTitleText": "门店选择"
+      }
+    },
+    {
+      "path": "pages/store/detail",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "门店详情"
+      }
+    },
+    {
+      "path": "pages/activity/list",
+      "style": {
+        "navigationBarTitleText": "热门活动"
+      }
+    },
+    {
+      "path": "pages/activity/detail",
+      "style": {
+        "navigationBarTitleText": "活动详情"
+      }
+    },
+    {
+      "path": "pages/user/my",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    },
+    {
+      "path": "pages/user/login",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "登录"
+      }
+    },
+    {
+      "path": "pages/user/profile",
+      "style": {
+        "navigationBarTitleText": "个人信息"
+      }
+    }
+  ],
+  "subPackages": []
+}

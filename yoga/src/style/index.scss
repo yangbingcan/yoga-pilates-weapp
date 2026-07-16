@@ -1,0 +1,138 @@
+/**
+ * 全局主题样式 - 瑜伽普拉提馆
+ * 主题色：鼠尾草绿 #6B8E7F / 暖金 #C4956C / 米白 #F8F6F3
+ */
+
+:root,
+page {
+  /* 品牌主色 */
+  --brand-primary: #6B8E7F;
+  --brand-primary-light: #A3C1B0;
+  --brand-primary-bg: rgba(107, 142, 127, 0.08);
+
+  /* 强调色 */
+  --brand-accent: #C4956C;
+  --brand-accent-light: #E8C9A8;
+
+  /* 背景色 */
+  --page-bg: #F8F6F3;
+  --card-bg: #FFFFFF;
+  --card-bg-soft: #FAFAF8;
+
+  /* 文字颜色 */
+  --text-primary: #2D2D2D;
+  --text-secondary: #666666;
+  --text-placeholder: #999999;
+  --text-inverse: #FFFFFF;
+
+  /* 边框 */
+  --border-color: #EAEAE6;
+  --border-color-light: #F0F0EC;
+
+  /* 阴影 */
+  --shadow-sm: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8rpx 40rpx rgba(0, 0, 0, 0.08);
+
+  /* 圆角 */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 32rpx;
+
+  /* 间距 */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 48rpx;
+}
+
+page {
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  background-color: var(--page-bg);
+}
+
+view, text {
+  box-sizing: border-box;
+}
+
+/* 通用卡片 */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+}
+
+/* 通用按钮 */
+.btn-primary {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  border-radius: 40rpx;
+  padding: 20rpx 48rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  display: inline-block;
+
+  &.btn-block {
+    display: block;
+    width: 100%;
+  }
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--brand-primary);
+  border: 2rpx solid var(--brand-primary);
+  border-radius: 40rpx;
+  padding: 18rpx 46rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  display: inline-block;
+
+  &.btn-block {
+    display: block;
+    width: 100%;
+  }
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+
+  &.tag-primary {
+    background: var(--brand-primary-bg);
+    color: var(--brand-primary);
+  }
+
+  &.tag-accent {
+    background: rgba(196, 149, 108, 0.1);
+    color: var(--brand-accent);
+  }
+}
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background: var(--border-color-light);
+  margin: var(--spacing-md) 0;
+}
+
+/* 安全区底部 */
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

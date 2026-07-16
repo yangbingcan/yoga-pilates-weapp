@@ -1,0 +1,146 @@
+{
+  "templateId": "single_trial",
+  "name": "单次体验课",
+  "scenario": "single_trial",
+  "coverImage": "cloud://replace-required/single-trial/hero.webp",
+  "summary": "适合新客低门槛预约体验，突出名额、倒计时和报名按钮。",
+  "materials": [
+    { "materialId": "mat_single_trial_hero", "role": "hero" },
+    { "materialId": "mat_common_calm_music", "role": "music" }
+  ],
+  "tradeRecommendations": [
+    { "type": "package", "message": "建议配置 1 个单人体验套餐，价格表达简单清晰。" }
+  ],
+  "enabled": true,
+  "sort": 1,
+  "version": 1,
+  "layout": {
+    "version": 2,
+    "showHeader": true,
+    "globalStyle": {
+      "themeColor": "#2B7A4B",
+      "accentColor": "#F6A35D",
+      "pageBg": { "type": "color", "color": "#F3F7F2" },
+      "cardRadius": 10,
+      "componentGap": 12,
+      "fontScale": "normal",
+      "buttonStyle": "solid"
+    },
+    "floating": {
+      "music": { "enabled": true, "position": "rightTop", "defaultPlay": false },
+      "danmaku": { "enabled": true, "position": "rightTop", "defaultOn": false },
+      "toolGroup": { "enabled": true, "position": "leftMiddle", "actions": ["share", "customer_service", "back_to_top"] },
+      "benefitButton": { "enabled": "auto", "position": "rightMiddle" }
+    },
+    "components": [
+      {
+        "id": "single_title",
+        "type": "title",
+        "enabled": true,
+        "order": 1,
+        "config": {
+          "content": { "title": "{{activityName}}", "subtitle": "新客友好 · 小班体验 · 当天可约" },
+          "style": { "background": "#FFFFFF", "textColor": "#173D2F", "borderRadius": 12 },
+          "data": {},
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "single_notice",
+        "type": "notice",
+        "enabled": true,
+        "order": 2,
+        "config": {
+          "content": { "mode": "scroll", "title": "体验提醒", "text": "已有 {{报名人数}} 人预约，剩余名额 {{剩余名额}}" },
+          "style": { "background": "#E7F3EA", "textColor": "#1E5A3E", "borderRadius": 10 },
+          "data": {},
+          "behavior": { "action": "view_detail" }
+        }
+      },
+      {
+        "id": "single_grid",
+        "type": "data_grid",
+        "enabled": true,
+        "order": 3,
+        "config": {
+          "content": { "title": "活动热度" },
+          "style": { "background": "#FFFFFF", "textColor": "#173D2F", "borderRadius": 12 },
+          "data": { "columns": 3, "rows": 1, "items": ["signup_count", "remaining", "views"] },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "single_countdown",
+        "type": "countdown",
+        "enabled": true,
+        "order": 4,
+        "config": {
+          "content": { "title": "体验名额锁定中" },
+          "style": { "background": "#2B7A4B", "textColor": "#FFFFFF", "borderRadius": 14 },
+          "data": { "target": "signupDeadline", "endAction": "text", "endText": "报名已截止" },
+          "behavior": { "action": "signup" }
+        }
+      },
+      {
+        "id": "single_trade",
+        "type": "trade_showcase",
+        "enabled": true,
+        "order": 5,
+        "config": {
+          "content": { "title": "选择体验名额" },
+          "style": { "background": "#FFFFFF", "textColor": "#173D2F", "borderRadius": 12 },
+          "data": { "source": "packages", "packageIds": [] },
+          "behavior": { "action": "signup" }
+        }
+      },
+      {
+        "id": "single_recent",
+        "type": "recent_signup",
+        "enabled": true,
+        "order": 6,
+        "config": {
+          "content": { "title": "刚刚有人预约" },
+          "style": { "background": "#FFFFFF", "textColor": "#173D2F", "borderRadius": 12 },
+          "data": { "mode": "avatar_scroll", "fillWithVirtual": true, "count": 8 },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "single_music",
+        "type": "music",
+        "enabled": true,
+        "order": 7,
+        "config": {
+          "content": { "title": "轻氛围音乐" },
+          "style": {},
+          "data": { "defaultOn": false, "audio": { "fileId": "cloud://replace-required/common/calm-music.mp3", "materialId": "mat_common_calm_music" } },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "single_danmaku",
+        "type": "danmaku",
+        "enabled": true,
+        "order": 8,
+        "config": {
+          "content": { "messages": ["刚刚有人预约了体验课", "剩余名额不多，建议提前锁定"] },
+          "style": {},
+          "data": { "defaultOn": false, "systemMessages": true, "customMessages": ["已有 {{报名人数}} 人预约体验"] },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "single_bottom",
+        "type": "bottom_signup_bar",
+        "enabled": true,
+        "order": 99,
+        "config": {
+          "content": { "buttonText": "立即预约体验" },
+          "style": { "background": "#2B7A4B", "textColor": "#FFFFFF", "buttonColor": "#F6A35D" },
+          "data": { "source": "packages" },
+          "behavior": { "action": "signup" }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "templateId": "camp",
+  "name": "训练营",
+  "scenario": "camp",
+  "coverImage": "cloud://replace-required/camp/hero.webp",
+  "summary": "适合集中训练、打卡挑战和周期营，突出目标感、倒计时和名额紧张。",
+  "materials": [
+    { "materialId": "mat_camp_hero", "role": "hero" },
+    { "materialId": "mat_common_calm_music", "role": "music" }
+  ],
+  "tradeRecommendations": [
+    { "type": "package", "message": "建议配置训练营套餐，并说明周期、服务内容和打卡规则。" },
+    { "type": "early_bird", "message": "可配置早鸟价作为报名截止前的转化利益点。" }
+  ],
+  "enabled": true,
+  "sort": 3,
+  "version": 1,
+  "layout": {
+    "version": 2,
+    "showHeader": true,
+    "globalStyle": {
+      "themeColor": "#7A3E2F",
+      "accentColor": "#E0B15A",
+      "pageBg": { "type": "color", "color": "#FAF6EF" },
+      "cardRadius": 8,
+      "componentGap": 12,
+      "fontScale": "normal",
+      "buttonStyle": "solid"
+    },
+    "floating": {
+      "music": { "enabled": true, "position": "rightTop", "defaultPlay": false },
+      "danmaku": { "enabled": true, "position": "rightTop", "defaultOn": false },
+      "toolGroup": { "enabled": true, "position": "leftMiddle", "actions": ["share", "customer_service", "back_to_top"] },
+      "benefitButton": { "enabled": "auto", "position": "rightMiddle" }
+    },
+    "components": [
+      {
+        "id": "camp_title",
+        "type": "title",
+        "enabled": true,
+        "order": 1,
+        "config": {
+          "content": { "title": "{{activityName}}", "subtitle": "周期训练 · 每日打卡 · 目标陪跑" },
+          "style": { "background": "#FFFFFF", "textColor": "#33251D", "borderRadius": 10 },
+          "data": {},
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "camp_countdown",
+        "type": "countdown",
+        "enabled": true,
+        "order": 2,
+        "config": {
+          "content": { "title": "训练营报名倒计时" },
+          "style": { "background": "#7A3E2F", "textColor": "#FFFFFF", "borderRadius": 12 },
+          "data": { "target": "signupDeadline", "endAction": "text", "endText": "本期报名已截止" },
+          "behavior": { "action": "signup" }
+        }
+      },
+      {
+        "id": "camp_quota",
+        "type": "quota_reminder",
+        "enabled": true,
+        "order": 3,
+        "config": {
+          "content": { "title": "营期名额" },
+          "style": { "background": "#FFFFFF", "textColor": "#33251D", "borderRadius": 10 },
+          "data": { "modes": ["remaining", "signup_count", "progress"], "warningThreshold": 10 },
+          "behavior": { "action": "signup" }
+        }
+      },
+      {
+        "id": "camp_grid",
+        "type": "data_grid",
+        "enabled": true,
+        "order": 4,
+        "config": {
+          "content": { "title": "本期热度" },
+          "style": { "background": "#FFFFFF", "textColor": "#33251D", "borderRadius": 10 },
+          "data": {
+            "columns": 4,
+            "rows": 1,
+            "items": [
+              "signup_count",
+              "remaining",
+              { "key": "cycle", "label": "营期", "value": "21", "unit": "天" },
+              "views"
+            ]
+          },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "camp_notice",
+        "type": "notice",
+        "enabled": true,
+        "order": 5,
+        "config": {
+          "content": { "mode": "static", "title": "入营提醒", "text": "训练营适合希望建立稳定练习节奏的学员，报名后请按老师通知进群打卡。" },
+          "style": { "background": "#FFF7E8", "textColor": "#6A3A22", "borderRadius": 10 },
+          "data": {},
+          "behavior": { "action": "view_detail" }
+        }
+      },
+      {
+        "id": "camp_trade",
+        "type": "trade_showcase",
+        "enabled": true,
+        "order": 6,
+        "config": {
+          "content": { "title": "选择训练营名额" },
+          "style": { "background": "#FFFFFF", "textColor": "#33251D", "borderRadius": 10 },
+          "data": { "source": "packages", "packageIds": [] },
+          "behavior": { "action": "signup" }
+        }
+      },
+      {
+        "id": "camp_music",
+        "type": "music",
+        "enabled": true,
+        "order": 7,
+        "config": {
+          "content": { "title": "训练氛围音乐" },
+          "style": {},
+          "data": { "defaultOn": false, "audio": { "fileId": "cloud://replace-required/common/calm-music.mp3", "materialId": "mat_common_calm_music" } },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "camp_danmaku",
+        "type": "danmaku",
+        "enabled": true,
+        "order": 8,
+        "config": {
+          "content": { "messages": ["本期训练营开始招募", "一起打卡更容易坚持"] },
+          "style": {},
+          "data": { "defaultOn": false, "systemMessages": true, "customMessages": ["已有 {{报名人数}} 人加入本期训练营"] },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "camp_bottom",
+        "type": "bottom_signup_bar",
+        "enabled": true,
+        "order": 99,
+        "config": {
+          "content": { "buttonText": "立即加入训练营" },
+          "style": { "background": "#7A3E2F", "textColor": "#FFFFFF", "buttonColor": "#E0B15A" },
+          "data": { "source": "packages" },
+          "behavior": { "action": "signup" }
+        }
+      }
+    ]
+  }
+}

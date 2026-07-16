@@ -1,0 +1,149 @@
+{
+  "templateId": "series_course",
+  "name": "系列课",
+  "scenario": "series_course",
+  "coverImage": "cloud://replace-required/series-course/grid.webp",
+  "summary": "适合多节课或阶段式课程，强调课程体系、学习路径和持续报名。",
+  "materials": [
+    { "materialId": "mat_series_course_grid", "role": "course_grid" },
+    { "materialId": "mat_common_soft_gradient", "role": "background" }
+  ],
+  "tradeRecommendations": [
+    { "type": "package", "message": "建议配置系列课套餐，并在套餐说明中写清课时数和有效期。" }
+  ],
+  "enabled": true,
+  "sort": 2,
+  "version": 1,
+  "layout": {
+    "version": 2,
+    "showHeader": true,
+    "globalStyle": {
+      "themeColor": "#335C81",
+      "accentColor": "#C49A6C",
+      "pageBg": { "type": "color", "color": "#F5F7FA" },
+      "cardRadius": 8,
+      "componentGap": 12,
+      "fontScale": "normal",
+      "buttonStyle": "solid"
+    },
+    "floating": {
+      "music": { "enabled": false, "position": "rightTop", "defaultPlay": false },
+      "danmaku": { "enabled": true, "position": "rightTop", "defaultOn": false },
+      "toolGroup": { "enabled": true, "position": "leftMiddle", "actions": ["share", "customer_service", "back_to_top"] },
+      "benefitButton": { "enabled": "auto", "position": "rightMiddle" }
+    },
+    "components": [
+      {
+        "id": "series_title",
+        "type": "title",
+        "enabled": true,
+        "order": 1,
+        "config": {
+          "content": { "title": "{{activityName}}", "subtitle": "系统学习 · 稳定进阶 · 小班跟练" },
+          "style": { "background": "#FFFFFF", "textColor": "#203346", "borderRadius": 10 },
+          "data": {},
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "series_nav",
+        "type": "image_nav",
+        "enabled": true,
+        "order": 2,
+        "config": {
+          "content": {
+            "columns": 4,
+            "items": [
+              { "title": "课程安排", "icon": "" },
+              { "title": "适合人群", "icon": "" },
+              { "title": "老师介绍", "icon": "" },
+              { "title": "报名须知", "icon": "" }
+            ]
+          },
+          "style": { "background": "#FFFFFF", "textColor": "#203346", "borderRadius": 10 },
+          "data": {},
+          "behavior": { "action": "view_detail" }
+        }
+      },
+      {
+        "id": "series_magic",
+        "type": "magic_image",
+        "enabled": true,
+        "order": 3,
+        "config": {
+          "content": {
+            "layout": "three",
+            "items": [
+              { "image": "cloud://replace-required/series-course/grid.webp", "title": "基础建立" },
+              { "image": "cloud://replace-required/series-course/grid.webp", "title": "体态改善" },
+              { "image": "cloud://replace-required/series-course/grid.webp", "title": "持续练习" }
+            ]
+          },
+          "style": { "background": "#FFFFFF", "textColor": "#203346", "borderRadius": 10 },
+          "data": {},
+          "behavior": { "action": "view_detail" }
+        }
+      },
+      {
+        "id": "series_info",
+        "type": "activity_info",
+        "enabled": true,
+        "order": 4,
+        "config": {
+          "content": { "title": "课程信息" },
+          "style": { "background": "#FFFFFF", "textColor": "#203346", "borderRadius": 10 },
+          "data": { "fields": ["time", "deadline", "location", "instructor", "quota"] },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "series_trade",
+        "type": "trade_showcase",
+        "enabled": true,
+        "order": 5,
+        "config": {
+          "content": { "title": "选择系列课套餐" },
+          "style": { "background": "#FFFFFF", "textColor": "#203346", "borderRadius": 10 },
+          "data": { "source": "packages", "packageIds": [] },
+          "behavior": { "action": "signup" }
+        }
+      },
+      {
+        "id": "series_text",
+        "type": "text",
+        "enabled": true,
+        "order": 6,
+        "config": {
+          "content": { "text": "报名后请按门店通知完成排课，若需请假或调整课次，请提前联系老师。" },
+          "style": { "background": "#EEF2F5", "textColor": "#455A64", "borderRadius": 8 },
+          "data": {},
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "series_danmaku",
+        "type": "danmaku",
+        "enabled": true,
+        "order": 7,
+        "config": {
+          "content": { "messages": ["系列课适合稳定练习", "已有 {{报名人数}} 人关注课程"] },
+          "style": {},
+          "data": { "defaultOn": false, "systemMessages": true, "customMessages": ["已有 {{报名人数}} 人预约系列课"] },
+          "behavior": { "action": "none" }
+        }
+      },
+      {
+        "id": "series_bottom",
+        "type": "bottom_signup_bar",
+        "enabled": true,
+        "order": 99,
+        "config": {
+          "content": { "buttonText": "立即报名系列课" },
+          "style": { "background": "#335C81", "textColor": "#FFFFFF", "buttonColor": "#C49A6C" },
+          "data": { "source": "packages" },
+          "behavior": { "action": "signup" }
+        }
+      }
+    ]
+  }
+}
