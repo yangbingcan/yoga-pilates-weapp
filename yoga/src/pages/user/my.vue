@@ -43,6 +43,15 @@
         </view>
       </view>
     </view>
+
+    <view class="menu-section">
+      <view class="menu-title">其他</view>
+      <view class="menu-grid">
+        <view class="menu-item" v-for="item in otherMenus" :key="item.name" @click="handleMenu(item)">
+          <view class="menu-icon">{{ item.icon }}</view><text class="menu-text">{{ item.name }}</text>
+        </view>
+      </view>
+    </view>
     <view class="bottom-space"></view>
   </view>
 </template>
@@ -61,10 +70,16 @@ export default {
         { name: '优惠券', icon: '🎟️', link: '' },
       ],
       dataMenus: [
-        { name: '运动记录', icon: '📊', link: '' },
+        { name: '上课记录', icon: '📊', link: '/pages/record/index' },
+        { name: '积分打卡', icon: '🏆', link: '/pages/points/index' },
         { name: '身体数据', icon: '📈', link: '' },
-        { name: '打卡日历', icon: '📆', link: '' },
         { name: '我的收藏', icon: '⭐', link: '' },
+      ],
+      otherMenus: [
+        { name: '消息通知', icon: '📢', link: '/pages/message/index' },
+        { name: '门店信息', icon: '🏠', link: '/pages/store/detail' },
+        { name: '管理后台', icon: '⚙️', link: '/pages-admin/dashboard/index' },
+        { name: '关于我们', icon: 'ℹ️', link: '' },
       ],
     }
   },

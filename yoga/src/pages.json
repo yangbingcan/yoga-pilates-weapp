@@ -128,6 +128,24 @@
       }
     },
     {
+      "path": "pages/record/index",
+      "style": {
+        "navigationBarTitleText": "上课记录"
+      }
+    },
+    {
+      "path": "pages/points/index",
+      "style": {
+        "navigationBarTitleText": "积分打卡"
+      }
+    },
+    {
+      "path": "pages/message/index",
+      "style": {
+        "navigationBarTitleText": "消息通知"
+      }
+    },
+    {
       "path": "pages/user/my",
       "style": {
         "navigationBarTitleText": "我的"
@@ -147,5 +165,48 @@
       }
     }
   ],
-  "subPackages": []
+  "subPackages": [
+    {
+      "root": "pages-admin",
+      "name": "admin",
+      "pages": [
+        {
+          "path": "dashboard/index",
+          "style": {
+            "navigationBarTitleText": "管理后台"
+          }
+        },
+        {
+          "path": "schedule/index",
+          "style": {
+            "navigationBarTitleText": "排课管理"
+          }
+        },
+        {
+          "path": "booking-manage/index",
+          "style": {
+            "navigationBarTitleText": "预约管理"
+          }
+        },
+        {
+          "path": "member/index",
+          "style": {
+            "navigationBarTitleText": "会员管理"
+          }
+        },
+        {
+          "path": "finance/index",
+          "style": {
+            "navigationBarTitleText": "收银管理"
+          }
+        },
+        {
+          "path": "card-manage/index",
+          "style": {
+            "navigationBarTitleText": "卡券管理"
+          }
+        }
+      ]
+    }
+  ]
 }
