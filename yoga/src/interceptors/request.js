@@ -1,3 +1,4 @@
+/** @file 请求拦截器 - 统一添加 baseUrl、超时、token 等请求头 */
 import { useUserStore } from '@/store'
 
 // 请求基准地址（后续对接 uniCloud 后可移除）

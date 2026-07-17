@@ -14,27 +14,27 @@
 
 /* 颜色变量 */
 
-/* 行为相关颜色 */
-$uni-color-primary: #007aff;
-$uni-color-success: #4cd964;
-$uni-color-warning: #f0ad4e;
-$uni-color-error: #dd524d;
+/* 行为相关颜色 — 对齐品牌设计系统 */
+$uni-color-primary: #6B8E7F;   // 鼠尾草绿
+$uni-color-success: #5BA882;   // 成功绿
+$uni-color-warning: #E8A838;   // 警告金
+$uni-color-error: #D96B6B;     // 错误红
 
-/* 文字基本颜色 */
-$uni-text-color:#333;//基本色
-$uni-text-color-inverse:#fff;//反色
-$uni-text-color-grey:#999;//辅助灰色，如加载更多的提示信息
-$uni-text-color-placeholder: #808080;
-$uni-text-color-disable:#c0c0c0;
+/* 文字基本颜色 — 对齐中性色规范 */
+$uni-text-color: #2D3436;      // 标题文字色
+$uni-text-color-inverse: #fff; // 反色
+$uni-text-color-grey: #8A8A8A; // 次要文字色
+$uni-text-color-placeholder: #B5B5B5; // 占位文字色
+$uni-text-color-disable: #C0C0C0;     // 禁用文字色
 
-/* 背景颜色 */
-$uni-bg-color:#ffffff;
-$uni-bg-color-grey:#f8f8f8;
-$uni-bg-color-hover:#f1f1f1;//点击状态颜色
-$uni-bg-color-mask:rgba(0, 0, 0, 0.4);//遮罩颜色
+/* 背景颜色 — 对齐品牌米白 */
+$uni-bg-color: #ffffff;
+$uni-bg-color-grey: #F8F6F3;   // 米白页面背景
+$uni-bg-color-hover: #f1f1f1;   // 点击状态颜色
+$uni-bg-color-mask: rgba(0, 0, 0, 0.4); // 遮罩颜色
 
 /* 边框颜色 */
-$uni-border-color:#c8c7cc;
+$uni-border-color: #EAEAE8;    // 分割线色
 
 /* 尺寸变量 */
 
@@ -67,10 +67,10 @@ $uni-spacing-col-lg: 12px;
 /* 透明度 */
 $uni-opacity-disabled: 0.3; // 组件禁用态的透明度
 
-/* 文章场景相关 */
-$uni-color-title: #2C405A; // 文章标题颜色
-$uni-font-size-title:20px;
-$uni-color-subtitle: #555555; // 二级标题颜色
-$uni-font-size-subtitle:26px;
-$uni-color-paragraph: #3F536E; // 文章段落颜色
-$uni-font-size-paragraph:15px;
+/* 文章场景相关 — 对齐品牌中性色 */
+$uni-color-title: #2D3436;      // 标题颜色
+$uni-font-size-title: 20px;
+$uni-color-subtitle: #4A4A4A;   // 二级标题颜色
+$uni-font-size-subtitle: 26px;
+$uni-color-paragraph: #4A4A4A;  // 段落颜色
+$uni-font-size-paragraph: 15px;

@@ -1,3 +1,4 @@
+/** @file 路由拦截器 - 登录态校验，未登录跳转登录页 */
 import { useUserStore } from '@/store'
 
 const loginRoute = '/pages/user/login'

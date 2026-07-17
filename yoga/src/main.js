@@ -1,20 +1,10 @@
+/** @file 应用入口 - 初始化 Vue3 应用、Pinia 状态管理、拦截器 */
 import App from './App'
 import store from './store'
 import { requestInterceptor, routeInterceptor } from './interceptors'
 
-// #ifndef VUE3
-import Vue from 'vue'
-import './uni.promisify.adaptor'
-Vue.config.productionTip = false
-App.mpType = 'app'
-const app = new Vue({
-  ...App
-})
-app.$mount()
-// #endif
-
-// #ifdef VUE3
 import { createSSRApp } from 'vue'
+
 export function createApp() {
   const app = createSSRApp(App)
   app.use(store)
@@ -24,4 +14,3 @@ export function createApp() {
     app
   }
 }
-// #endif

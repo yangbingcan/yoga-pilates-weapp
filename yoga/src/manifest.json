@@ -31,7 +31,7 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "",
+        "appid" : "wxd97037b2b1e40611",
         "setting" : {
             "urlCheck" : false,
             "es6" : true,

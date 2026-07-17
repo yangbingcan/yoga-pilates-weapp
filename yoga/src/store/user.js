@@ -1,3 +1,4 @@
+/** @file 用户状态管理 - 管理用户信息、登录状态，支持本地持久化 */
 import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 

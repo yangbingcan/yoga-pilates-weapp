@@ -1,3 +1,4 @@
+<!-- @file 应用根组件 - 全局生命周期、全局样式 -->
 <script>
 	export default {
 		onLaunch: function() {
