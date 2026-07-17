@@ -1,10 +1,26 @@
+<!-- @file 会员卡列表页 - 上方"我的会员卡"（已购），下方"购卡中心"（可购买） -->
 <template>
   <view class="page-card-list">
+    <!-- 我的会员卡 -->
+    <view class="section-header">
+      <text class="section-title">我的会员卡</text>
+    </view>
+    <view class="my-card-list" v-if="myCards.length">
+      <MemberCardItem v-for="item in myCards" :key="item.card_id" :card="item" @click="handleViewMyCard(item)" />
+    </view>
+    <view class="empty-my-cards" v-else>
+      <text class="empty-text">暂无会员卡，快去购买吧～</text>
+    </view>
+
+    <!-- 购卡中心 -->
+    <view class="section-header" style="margin-top: 32rpx;">
+      <text class="section-title">购卡中心</text>
+    </view>
     <view class="card-types">
-      <view class="type-item" v-for="t in cardTypes" :key="t.type" :class="{active: currentType === t.type}" @click="currentType = t.type">{{ t.title }}</view>
+      <view class="type-item" v-for="t in cardTypes" :key="t.type" :class="{active: currentType === t.type}" @click="switchType(t.type)">{{ t.title }}</view>
     </view>
     <view class="card-list">
-      <view class="card-item" v-for="item in cardList" :key="item.card_id" @click="handleViewCard(item)">
+      <view class="card-item" v-for="item in filteredCardList" :key="item.card_id" @click="handleViewCard(item)">
         <view class="card-thumb"><image :src="item.thumb" mode="aspectFill" /></view>
         <view class="card-content">
           <text class="card-name">{{ item.name }}</text>
@@ -18,25 +34,59 @@
     </view>
   </view>
 </template>
+
 <script>
-import { getHomeCardList, getCardTypes } from '@/api/mock/card'
+import { getCardList, getCardTypes } from '@/api/mock/card'
+import { getMyCards } from '@/api/mock/user'
+import MemberCardItem from '@/components/business/MemberCardItem.vue'
+
 export default {
-  data() { return { cardList: [], cardTypes: [], currentType: '1' } },
+  components: { MemberCardItem },
+  data() {
+    return {
+      myCards: [],
+      cardList: [],
+      cardTypes: [],
+      currentType: '1',
+    }
+  },
+  computed: {
+    filteredCardList() {
+      if (this.currentType === '1') return this.cardList.filter(c => c.type === 1)
+      return this.cardList.filter(c => c.type == this.currentType)
+    },
+  },
   onShow() { this.loadData() },
   methods: {
     async loadData() {
-      const [cards, types] = await Promise.all([getHomeCardList(), getCardTypes()])
+      const [myCards, cards, types] = await Promise.all([getMyCards(), getCardList(), getCardTypes()])
+      this.myCards = myCards
       this.cardList = cards
       this.cardTypes = types
     },
-    handleViewCard(item) { uni.navigateTo({ url: '/pages/card/detail?id=' + item.card_id }) },
+    switchType(type) { this.currentType = type },
+    handleViewMyCard(item) {
+      uni.navigateTo({ url: '/pages/card/detail?id=' + item.card_id + '&mode=my' })
+    },
+    handleViewCard(item) {
+      uni.navigateTo({ url: '/pages/card/detail?id=' + item.card_id })
+    },
   },
 }
 </script>
+
 <style lang="scss" scoped>
 .page-card-list { padding: 24rpx 32rpx; background: #F8F6F3; min-height: 100vh; }
-.card-types { display: flex; gap: 16rpx; margin-bottom: 24rpx; }
-.type-item { padding: 10rpx 32rpx; border-radius: 24rpx; font-size: 26rpx; color: #666; background: #fff; &.active { background: #6B8E7F; color: #fff; } }
+
+.section-header { margin-bottom: 20rpx; }
+.section-title { font-size: 32rpx; font-weight: 600; color: #2D2D2D; }
+
+.my-card-list { margin-bottom: 16rpx; }
+.empty-my-cards { background: #fff; border-radius: 20rpx; padding: 48rpx; text-align: center; margin-bottom: 16rpx; .empty-text { font-size: 26rpx; color: #999; } }
+
+.card-types { display: flex; gap: 16rpx; margin-bottom: 24rpx; overflow-x: auto; white-space: nowrap; }
+.type-item { padding: 10rpx 32rpx; border-radius: 24rpx; font-size: 26rpx; color: #666; background: #fff; flex-shrink: 0; &.active { background: #6B8E7F; color: #fff; } }
+
 .card-list { display: flex; flex-direction: column; gap: 20rpx; }
 .card-item { display: flex; background: #fff; border-radius: 20rpx; overflow: hidden; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
 .card-thumb { width: 200rpx; height: 160rpx; flex-shrink: 0; }

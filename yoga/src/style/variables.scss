@@ -1,0 +1,64 @@
+/**
+ * SCSS 变量 - 配色/间距/圆角/字号
+ * 主题色：鼠尾草绿 #6B8E7F / 暖金 #C4956C / 米白 #F8F6F3
+ */
+
+/* 品牌主色 */
+$brand-primary: #6B8E7F;
+$brand-primary-light: #A3C1B0;
+$brand-primary-dark: #5A7A6B;
+$brand-primary-bg: rgba(107, 142, 127, 0.08);
+
+/* 强调色 */
+$brand-accent: #C4956C;
+$brand-accent-light: #E8C9A8;
+$brand-accent-bg: rgba(196, 149, 108, 0.1);
+
+/* 背景色 */
+$page-bg: #F8F6F3;
+$card-bg: #FFFFFF;
+$card-bg-soft: #FAFAF8;
+
+/* 文字颜色 */
+$text-primary: #2D2D2D;
+$text-secondary: #666666;
+$text-placeholder: #999999;
+$text-inverse: #FFFFFF;
+
+/* 功能色 */
+$color-success: #5BA882;
+$color-warning: #E8A838;
+$color-danger: #D96B6B;
+$color-info: #6B8E7F;
+
+/* 边框 */
+$border-color: #EAEAE6;
+$border-color-light: #F0F0EC;
+
+/* 阴影 */
+$shadow-sm: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 8rpx 40rpx rgba(0, 0, 0, 0.08);
+
+/* 圆角 */
+$radius-sm: 8rpx;
+$radius-md: 16rpx;
+$radius-lg: 24rpx;
+$radius-xl: 32rpx;
+$radius-pill: 999rpx;
+
+/* 间距 */
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 48rpx;
+
+/* 字号 */
+$font-size-xs: 20rpx;
+$font-size-sm: 24rpx;
+$font-size-base: 28rpx;
+$font-size-md: 30rpx;
+$font-size-lg: 34rpx;
+$font-size-xl: 40rpx;
+$font-size-xxl: 48rpx;

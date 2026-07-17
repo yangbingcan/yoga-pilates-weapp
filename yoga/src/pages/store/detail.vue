@@ -90,7 +90,7 @@ export default {
   },
   methods: {
     async loadDetail() {
-      this.store = await getStoreInfo()
+      this.store = await getStoreInfo(this.storeId)
     },
     handleCall() {
       uni.makePhoneCall({ phoneNumber: this.store.phone })

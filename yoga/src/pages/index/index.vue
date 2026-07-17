@@ -1,3 +1,4 @@
+<!-- @file 首页 - 轮播推荐 + 今日课程 + 快捷入口 + 门店 + 卡课 + 教练 + 活动 -->
 <template>
   <view class="page-index">
     <!-- 顶部自定义导航栏 -->
@@ -8,9 +9,9 @@
           <text class="location-text">{{ storeInfo.name || '选择门店' }}</text>
           <text class="location-arrow">›</text>
         </view>
-        <view class="navbar-right" @click="handleViewQRCode">
-          <text class="qr-icon">🎫</text>
-          <text class="qr-text">入场凭证</text>
+        <view class="navbar-right" @click="handleViewMessage">
+          <text class="qr-icon">📢</text>
+          <view class="unread-dot" v-if="unreadCount > 0"></view>
         </view>
       </view>
     </view>
@@ -29,7 +30,7 @@
         </view>
       </view>
 
-      <view class="notice-bar" v-if="notices.length" @click="handleViewNotices">
+      <view class="notice-bar" v-if="notices.length" @click="handleViewMessage">
         <text class="notice-icon">📢</text>
         <swiper class="notice-swiper" vertical autoplay circular :interval="3000" :duration="500">
           <swiper-item v-for="item in notices" :key="item.id">
@@ -37,6 +38,31 @@
           </swiper-item>
         </swiper>
         <text class="notice-arrow">›</text>
+      </view>
+
+      <!-- 今日课程 -->
+      <view class="section-wrap">
+        <Box title="今日课程" more moreText="全部" to="/pages/booking/index">
+          <view class="today-list">
+            <view class="today-item" v-for="item in todayCourses" :key="item.course_schedule_id" @click="handleViewCourse(item)">
+              <view class="today-time">
+                <text class="time-begin">{{ item.begin_time }}</text>
+                <text class="time-end">{{ item.end_time }}</text>
+              </view>
+              <view class="today-info">
+                <text class="today-name ellipsis">{{ item.class_name }}</text>
+                <view class="today-meta">
+                  <text class="meta-coach">{{ item.coach_name }}</text>
+                  <text class="meta-room">📍 {{ item.classroom_name }}</text>
+                </view>
+              </view>
+              <view class="today-seats">
+                <text class="seats-text" v-if="item.surplus > 0">余{{ item.surplus }}</text>
+                <text class="seats-text full" v-else>已满</text>
+              </view>
+            </view>
+          </view>
+        </Box>
       </view>
 
       <view class="section-wrap">
@@ -110,11 +136,12 @@
 import Box from '@/components/Box.vue'
 import Banner from '@/pages/index/components/Banner.vue'
 import StoreBox from '@/pages/index/components/StoreBox.vue'
-import { getBanners, getQuickActions, getNotices } from '@/api/mock/global'
+import { getBanners, getQuickActions, getNotices, getTodayCourses } from '@/api/mock/global'
 import { getStoreInfo } from '@/api/mock/store'
 import { getHomeCardList } from '@/api/mock/card'
 import { getHomeCoachList } from '@/api/mock/coach'
 import { getActivityList } from '@/api/mock/activity'
+import { getUnreadCount } from '@/api/mock/user'
 
 export default {
   components: { Box, Banner, StoreBox },
@@ -125,9 +152,11 @@ export default {
       bannerList: [],
       quickActions: [],
       notices: [],
+      todayCourses: [],
       cardList: [],
       coachList: [],
       activityList: [],
+      unreadCount: 0,
     }
   },
   onLoad() {
@@ -139,22 +168,25 @@ export default {
   },
   methods: {
     async loadData() {
-      const [store, banners, actions, notices, cards, coaches, activities] = await Promise.all([
+      const [store, banners, actions, notices, today, cards, coaches, activities, unread] = await Promise.all([
         getStoreInfo(), getBanners(), getQuickActions(), getNotices(),
-        getHomeCardList(), getHomeCoachList(), getActivityList(),
+        getTodayCourses(), getHomeCardList(), getHomeCoachList(), getActivityList(),
+        getUnreadCount(),
       ])
       this.storeInfo = store
       this.bannerList = banners
       this.quickActions = actions
       this.notices = notices
+      this.todayCourses = today
       this.cardList = cards
       this.coachList = coaches
       this.activityList = activities
+      this.unreadCount = unread.count
     },
     handleViewStore() { uni.navigateTo({ url: '/pages/store/list' }) },
-    handleViewQRCode() { uni.showToast({ title: '入场凭证功能开发中', icon: 'none' }) },
+    handleViewMessage() { uni.navigateTo({ url: '/pages/message/index' }) },
     handleQuickAction(item) { if (item.link) uni.navigateTo({ url: item.link }) },
-    handleViewNotices() { uni.navigateTo({ url: '/pages/activity/list' }) },
+    handleViewCourse(item) { uni.navigateTo({ url: '/pages/booking/detail?id=' + item.course_schedule_id }) },
     handleViewCard(item) { uni.navigateTo({ url: '/pages/card/detail?id=' + item.card_id }) },
     handleViewCoach(item) { uni.navigateTo({ url: '/pages/coach/detail?id=' + item.id }) },
     handleViewActivity(item) { uni.navigateTo({ url: '/pages/activity/detail?id=' + item.id }) },
@@ -173,9 +205,9 @@ export default {
     .location-text { font-size: 28rpx; font-weight: 600; color: #2D2D2D; max-width: 320rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .location-arrow { font-size: 32rpx; color: #999; margin-left: 4rpx; }
   }
-  .navbar-right { display: flex; align-items: center; background: rgba(107, 142, 127, 0.1); border-radius: 30rpx; padding: 10rpx 20rpx;
-    .qr-icon { font-size: 28rpx; margin-right: 6rpx; }
-    .qr-text { font-size: 24rpx; color: #6B8E7F; }
+  .navbar-right { position: relative; display: flex; align-items: center; background: rgba(107, 142, 127, 0.1); border-radius: 30rpx; padding: 10rpx 20rpx;
+    .qr-icon { font-size: 28rpx; }
+    .unread-dot { position: absolute; top: 6rpx; right: 10rpx; width: 12rpx; height: 12rpx; border-radius: 50%; background: #D96B6B; }
   }
 }
 
@@ -196,6 +228,12 @@ export default {
 }
 
 .section-wrap { margin-bottom: 0; }
+
+.today-list { display: flex; flex-direction: column; gap: 20rpx; }
+.today-item { display: flex; align-items: center; background: #FAFAF8; border-radius: 16rpx; padding: 20rpx; }
+.today-time { width: 100rpx; flex-shrink: 0; display: flex; flex-direction: column; .time-begin { font-size: 28rpx; font-weight: 600; color: #6B8E7F; } .time-end { font-size: 22rpx; color: #999; } }
+.today-info { flex: 1; margin-left: 16rpx; overflow: hidden; .today-name { font-size: 28rpx; font-weight: 500; color: #2D2D2D; margin-bottom: 8rpx; } .today-meta { display: flex; gap: 16rpx; .meta-coach { font-size: 22rpx; color: #666; } .meta-room { font-size: 22rpx; color: #999; } } }
+.today-seats { flex-shrink: 0; .seats-text { font-size: 24rpx; color: #6B8E7F; font-weight: 500; &.full { color: #ccc; } } }
 
 .card-list { display: flex; flex-direction: column; gap: 24rpx; }
 .card-item { display: flex; align-items: center; background: #FAFAF8; border-radius: 16rpx; overflow: hidden;

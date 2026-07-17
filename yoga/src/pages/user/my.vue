@@ -48,7 +48,11 @@
       <view class="menu-title">其他</view>
       <view class="menu-grid">
         <view class="menu-item" v-for="item in otherMenus" :key="item.name" @click="handleMenu(item)">
-          <view class="menu-icon">{{ item.icon }}</view><text class="menu-text">{{ item.name }}</text>
+          <view class="menu-icon">
+            {{ item.icon }}
+            <view class="menu-badge" v-if="item.badge && unreadCount > 0"></view>
+          </view>
+          <text class="menu-text">{{ item.name }}</text>
         </view>
       </view>
     </view>
@@ -57,7 +61,7 @@
 </template>
 
 <script>
-import { getUserInfo, getUserStatistics } from '@/api/mock/user'
+import { getUserInfo, getUserStatistics, getUnreadCount } from '@/api/mock/user'
 export default {
   data() {
     return {
@@ -65,30 +69,32 @@ export default {
       statistics: {},
       rightsMenus: [
         { name: '会员卡课', icon: '💳', link: '/pages/card/list' },
-        { name: '入场凭证', icon: '🎫', link: '' },
         { name: '预约记录', icon: '📅', link: '/pages/booked/index' },
-        { name: '优惠券', icon: '🎟️', link: '' },
+        { name: '优惠券', icon: '🎟️', link: '/pages/coupon/list' },
+        { name: '我的收藏', icon: '⭐', link: '/pages/favorite/list' },
       ],
       dataMenus: [
         { name: '上课记录', icon: '📊', link: '/pages/record/index' },
         { name: '积分打卡', icon: '🏆', link: '/pages/points/index' },
-        { name: '身体数据', icon: '📈', link: '' },
-        { name: '我的收藏', icon: '⭐', link: '' },
+        { name: '身体数据', icon: '📈', link: '/pages/body-data/index' },
+        { name: '活动报名', icon: '🎯', link: '/pages/activity/list' },
       ],
       otherMenus: [
-        { name: '消息通知', icon: '📢', link: '/pages/message/index' },
-        { name: '门店信息', icon: '🏠', link: '/pages/store/detail' },
+        { name: '消息通知', icon: '📢', link: '/pages/message/index', badge: true },
+        { name: '门店信息', icon: '🏠', link: '/pages/store/list' },
         { name: '管理后台', icon: '⚙️', link: '/pages-admin/dashboard/index' },
-        { name: '关于我们', icon: 'ℹ️', link: '' },
+        { name: '关于我们', icon: 'ℹ️', link: '/pages/about/index' },
       ],
+      unreadCount: 0,
     }
   },
   onShow() { this.loadData() },
   methods: {
     async loadData() {
-      const [info, stats] = await Promise.all([getUserInfo(), getUserStatistics()])
+      const [info, stats, unread] = await Promise.all([getUserInfo(), getUserStatistics(), getUnreadCount()])
       this.userInfo = info
       this.statistics = stats
+      this.unreadCount = unread.count
     },
     handleEditProfile() { uni.navigateTo({ url: '/pages/user/profile' }) },
     handleRecharge() { uni.showToast({ title: '充值功能开发中', icon: 'none' }) },
@@ -124,7 +130,8 @@ export default {
 .menu-title { font-size: 30rpx; font-weight: 600; color: #2D2D2D; margin-bottom: 24rpx; }
 .menu-grid { display: flex; flex-wrap: wrap; }
 .menu-item { width: 25%; display: flex; flex-direction: column; align-items: center; margin-bottom: 24rpx; }
-.menu-icon { width: 80rpx; height: 80rpx; border-radius: 20rpx; background: #F8F6F3; display: flex; align-items: center; justify-content: center; font-size: 36rpx; margin-bottom: 12rpx; }
+.menu-icon { width: 80rpx; height: 80rpx; border-radius: 20rpx; background: #F8F6F3; display: flex; align-items: center; justify-content: center; font-size: 36rpx; margin-bottom: 12rpx; position: relative; }
 .menu-text { font-size: 24rpx; color: #666; }
+.menu-badge { position: absolute; top: 6rpx; right: 10rpx; width: 12rpx; height: 12rpx; border-radius: 50%; background: #D96B6B; }
 .bottom-space { height: 40rpx; }
 </style>

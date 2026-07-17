@@ -56,8 +56,8 @@ export default {
       courseList: [],
       tabs: [
         { type: 1, name: '团课' },
-        { type: 2, name: '小班课' },
-        { type: 3, name: '私教课' },
+        { type: 2, name: '私教课' },
+        { type: 3, name: '体验课' },
       ],
     }
   },
