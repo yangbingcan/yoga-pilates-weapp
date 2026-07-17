@@ -2,7 +2,7 @@
   <view class="page-activity-list">
     <view class="activity-list">
       <view class="activity-card" v-for="item in activityList" :key="item.id" @click="handleViewActivity(item)">
-        <view class="activity-cover"><image :src="item.thumb" mode="aspectFill" /></view>
+        <view class="activity-cover" :class="'cover-bg-' + ((item.id % 3) + 1)"><text class="cover-emoji">🎯</text></view>
         <view class="activity-content">
           <text class="activity-name">{{ item.name }}</text>
           <text class="activity-desc">{{ item.description }}</text>
@@ -30,7 +30,11 @@ export default {
 .page-activity-list { padding: 24rpx 32rpx; background: #F8F6F3; min-height: 100vh; }
 .activity-list { display: flex; flex-direction: column; gap: 24rpx; }
 .activity-card { background: #fff; border-radius: 20rpx; overflow: hidden; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
-.activity-cover { width: 100%; height: 300rpx; }
+.activity-cover { width: 100%; height: 300rpx; display: flex; align-items: center; justify-content: center; }
+.cover-emoji { font-size: 80rpx; opacity: 0.3; }
+.cover-bg-1 { background: linear-gradient(135deg, #E8F0EA, #C8DCCD); }
+.cover-bg-2 { background: linear-gradient(135deg, #F5E6D8, #E0C8A8); }
+.cover-bg-3 { background: linear-gradient(135deg, #F0E6F5, #D8C8E8); }
 .activity-content { padding: 24rpx; }
 .activity-name { font-size: 32rpx; font-weight: 600; color: #2D2D2D; display: block; margin-bottom: 8rpx; }
 .activity-desc { font-size: 24rpx; color: #999; display: block; margin-bottom: 12rpx; }

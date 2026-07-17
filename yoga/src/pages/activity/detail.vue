@@ -2,8 +2,8 @@
 <template>
   <view class="page-activity-detail">
     <!-- 活动封面 -->
-    <view class="activity-cover">
-      <image :src="activity.thumb" mode="aspectFill" class="cover-img" />
+    <view class="activity-cover cover-bg">
+      <text class="cover-emoji">🎯</text>
       <view class="cover-badge">HOT</view>
     </view>
 
@@ -93,7 +93,9 @@ export default {
 <style lang="scss" scoped>
 .page-activity-detail { background: #F8F6F3; min-height: 100vh; padding-bottom: 140rpx; }
 
-.activity-cover { width: 100%; height: 400rpx; position: relative; overflow: hidden; }
+.activity-cover { width: 100%; height: 400rpx; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.cover-bg { background: linear-gradient(135deg, #6B8E7F, #5A7A6B); }
+.cover-emoji { font-size: 120rpx; opacity: 0.2; }
 .cover-img { width: 100%; height: 100%; }
 .cover-badge { position: absolute; top: 24rpx; right: 24rpx; background: #C4956C; color: #fff; font-size: 22rpx; padding: 6rpx 20rpx; border-radius: 20rpx; }
 

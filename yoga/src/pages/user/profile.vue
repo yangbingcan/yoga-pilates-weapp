@@ -5,7 +5,7 @@
       <view class="avatar-row" @click="handleChooseAvatar">
         <text class="row-label">头像</text>
         <view class="avatar-box">
-          <image :src="form.avatar" mode="aspectFill" v-if="form.avatar" />
+          <image :src="form.avatar" mode="aspectFill" v-if="form.avatar" @error="onAvatarError" />
           <view class="avatar-placeholder" v-else>👤</view>
         </view>
       </view>
@@ -82,6 +82,7 @@ export default {
         weight: profile.weight ? String(profile.weight) : '',
       }
     },
+    onAvatarError() { this.form.avatar = '' },
     handleChooseAvatar() {
       uni.chooseImage({
         count: 1,

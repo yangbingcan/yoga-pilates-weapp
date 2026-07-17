@@ -11,8 +11,8 @@
       indicator-active-color="#ffffff"
     >
       <swiper-item v-for="item in list" :key="item.id" @click="handleClick(item)">
-        <view class="banner-item">
-          <image :src="item.image" mode="aspectFill" class="banner-image" />
+        <view class="banner-item" :class="'banner-bg-' + ((item.id % 3) + 1)">
+          <view class="banner-emoji">{{ bannerEmoji(item.id) }}</view>
           <view class="banner-overlay">
             <text class="banner-title" v-if="item.title">{{ item.title }}</text>
           </view>
@@ -37,6 +37,10 @@ export default {
         uni.navigateTo({ url: item.link })
       }
     },
+    bannerEmoji(id) {
+      const emojis = ['🌿', '💪', '🧘']
+      return emojis[(id - 1) % 3] || '🌿'
+    },
   },
 }
 </script>
@@ -58,12 +62,19 @@ export default {
   width: 100%;
   height: 100%;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.banner-image {
-  width: 100%;
-  height: 100%;
+.banner-emoji {
+  font-size: 120rpx;
+  opacity: 0.3;
 }
+
+.banner-bg-1 { background: linear-gradient(135deg, #6B8E7F 0%, #5A7A6B 100%); }
+.banner-bg-2 { background: linear-gradient(135deg, #C4956C 0%, #B08050 100%); }
+.banner-bg-3 { background: linear-gradient(135deg, #8B7AB5 0%, #75649F 100%); }
 
 .banner-overlay {
   position: absolute;

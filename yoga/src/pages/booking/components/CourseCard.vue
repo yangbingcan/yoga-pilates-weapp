@@ -13,7 +13,9 @@
       </view>
       <view class="course-meta">
         <view class="meta-coach">
-          <image :src="course.coach_avatar" mode="aspectFill" class="coach-avatar" />
+          <view class="coach-avatar" :class="'avatar-bg-' + ((coachIdNum % 4) + 1)">
+            <text class="avatar-initial">{{ course.coach_name.charAt(0) }}</text>
+          </view>
           <text class="coach-name">{{ course.coach_name }}</text>
         </view>
         <text class="meta-room">📍 {{ course.classroom_name }}</text>
@@ -44,6 +46,11 @@ export default {
     course: {
       type: Object,
       default: () => ({}),
+    },
+  },
+  computed: {
+    coachIdNum() {
+      return (this.course.coach_id || 0)
     },
   },
   methods: {
@@ -156,7 +163,22 @@ export default {
       height: 36rpx;
       border-radius: 50%;
       margin-right: 8rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      .avatar-initial {
+        font-size: 20rpx;
+        color: #fff;
+        font-weight: 600;
+      }
     }
+
+    .avatar-bg-1 { background: linear-gradient(135deg, #6B8E7F, #5A7A6B); }
+    .avatar-bg-2 { background: linear-gradient(135deg, #C4956C, #B08050); }
+    .avatar-bg-3 { background: linear-gradient(135deg, #8B7AB5, #75649F); }
+    .avatar-bg-4 { background: linear-gradient(135deg, #5BA882, #4A8E6F); }
 
     .coach-name {
       font-size: 24rpx;

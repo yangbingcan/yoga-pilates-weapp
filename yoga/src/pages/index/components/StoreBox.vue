@@ -1,7 +1,7 @@
 <template>
   <view class="store-box" @click="handleClick">
     <view class="store-avatar">
-      <image :src="store.thumb" mode="aspectFill" />
+      <text class="store-emoji">🏠</text>
     </view>
     <view class="store-info">
       <view class="store-name ellipsis">{{ store.name }}</view>
@@ -60,6 +60,14 @@ export default {
   overflow: hidden;
   flex-shrink: 0;
   border: 2rpx solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.store-emoji {
+  font-size: 48rpx;
 }
 
 .store-info {

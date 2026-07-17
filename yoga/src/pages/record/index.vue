@@ -46,7 +46,9 @@
           <view class="record-status" :class="'status-' + item.status">{{ item.status_text }}</view>
         </view>
         <view class="record-body">
-          <image :src="item.coach_avatar" mode="aspectFill" class="coach-avatar" />
+          <view class="coach-avatar coach-avatar-bg">
+            <text class="avatar-initial">{{ item.coach_name ? item.coach_name.charAt(0) : '' }}</text>
+          </view>
           <view class="record-info">
             <text class="record-name">{{ item.class_name }}</text>
             <text class="record-coach">{{ item.coach_name }}老师 · {{ item.classroom_name }}</text>
@@ -137,7 +139,9 @@ export default {
   &.status-3 { background: rgba(217,107,107,0.1); color: #D96B6B; }
 }
 .record-body { display: flex; align-items: center; margin-bottom: 16rpx; }
-.coach-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; flex-shrink: 0; }
+.coach-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.coach-avatar-bg { background: linear-gradient(135deg, #6B8E7F, #5A7A6B); }
+.avatar-initial { font-size: 28rpx; font-weight: 600; color: #fff; }
 .record-info { flex: 1; margin-left: 16rpx; display: flex; flex-direction: column; }
 .record-name { font-size: 30rpx; font-weight: 600; color: #2D2D2D; }
 .record-coach { font-size: 24rpx; color: #999; margin-top: 4rpx; }

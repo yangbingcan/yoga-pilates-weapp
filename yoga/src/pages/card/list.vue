@@ -21,7 +21,7 @@
     </view>
     <view class="card-list">
       <view class="card-item" v-for="item in filteredCardList" :key="item.card_id" @click="handleViewCard(item)">
-        <view class="card-thumb"><image :src="item.thumb" mode="aspectFill" /></view>
+        <view class="card-thumb" :class="'thumb-bg-' + ((item.card_id % 4) + 1)"><text class="thumb-emoji">{{ cardEmoji(item.card_id) }}</text></view>
         <view class="card-content">
           <text class="card-name">{{ item.name }}</text>
           <text class="card-desc">{{ item.description }}</text>
@@ -58,6 +58,10 @@ export default {
   },
   onShow() { this.loadData() },
   methods: {
+    cardEmoji(id) {
+      const emojis = ['🧘', '💪', '🌿', '🔥', '⚡']
+      return emojis[id % emojis.length]
+    },
     async loadData() {
       const [myCards, cards, types] = await Promise.all([getMyCards(), getCardList(), getCardTypes()])
       this.myCards = myCards
@@ -89,7 +93,12 @@ export default {
 
 .card-list { display: flex; flex-direction: column; gap: 20rpx; }
 .card-item { display: flex; background: #fff; border-radius: 20rpx; overflow: hidden; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
-.card-thumb { width: 200rpx; height: 160rpx; flex-shrink: 0; }
+.card-thumb { width: 200rpx; height: 160rpx; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.thumb-emoji { font-size: 56rpx; }
+.thumb-bg-1 { background: linear-gradient(135deg, #E8F0EA, #D4E5D9); }
+.thumb-bg-2 { background: linear-gradient(135deg, #F5E6D8, #E8D0B8); }
+.thumb-bg-3 { background: linear-gradient(135deg, #E0EAF6, #C8D8EB); }
+.thumb-bg-4 { background: linear-gradient(135deg, #F0E6F5, #DCC8EB); }
 .card-content { flex: 1; padding: 24rpx; display: flex; flex-direction: column; justify-content: space-between; }
 .card-name { font-size: 30rpx; font-weight: 600; color: #2D2D2D; }
 .card-desc { font-size: 22rpx; color: #999; margin: 8rpx 0; }

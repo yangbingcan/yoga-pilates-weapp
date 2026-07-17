@@ -3,7 +3,7 @@
     <view class="user-header">
       <view class="user-profile" @click="handleEditProfile">
         <view class="user-avatar">
-          <image :src="userInfo.avatar" mode="aspectFill" v-if="userInfo.avatar" />
+          <image :src="userInfo.avatar" mode="aspectFill" v-if="userInfo.avatar" @error="onAvatarError" />
           <view class="avatar-placeholder" v-else>👤</view>
         </view>
         <view class="user-info">
@@ -97,6 +97,7 @@ export default {
       this.unreadCount = unread.count
     },
     handleEditProfile() { uni.navigateTo({ url: '/pages/user/profile' }) },
+    onAvatarError() { this.userInfo.avatar = '' },
     handleRecharge() { uni.showToast({ title: '充值功能开发中', icon: 'none' }) },
     handleMenu(item) {
       if (item.link) uni.navigateTo({ url: item.link })

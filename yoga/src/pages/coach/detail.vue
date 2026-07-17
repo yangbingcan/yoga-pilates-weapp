@@ -5,7 +5,9 @@
     <view class="coach-header">
       <view class="header-bg"></view>
       <view class="header-content">
-        <image :src="coach.avatar" mode="aspectFill" class="coach-avatar" />
+        <view class="coach-avatar avatar-bg">
+        <text class="avatar-text">{{ coach.name ? coach.name.charAt(0) : '' }}</text>
+      </view>
         <text class="coach-name">{{ coach.name }}</text>
         <text class="coach-position">{{ coach.position }}</text>
         <view class="coach-tags" v-if="coach.specialty">
@@ -56,7 +58,9 @@
       <view class="review-list">
         <view class="review-item" v-for="item in coach.reviews" :key="item.id">
           <view class="review-header">
-            <image :src="item.avatar" mode="aspectFill" class="review-avatar" />
+            <view class="review-avatar avatar-bg-sm" :class="'bg-' + ((item.id % 4) + 1)">
+          <text class="avatar-initial-sm">{{ item.user_name.charAt(0) }}</text>
+        </view>
             <view class="review-info">
               <text class="review-name">{{ item.user_name }}</text>
               <text class="review-date">{{ item.date }}</text>
@@ -111,7 +115,9 @@ export default {
 .coach-header { position: relative; padding-bottom: 40rpx; }
 .header-bg { position: absolute; top: 0; left: 0; right: 0; height: 320rpx; background: linear-gradient(135deg, #6B8E7F 0%, #5A7A6B 100%); border-radius: 0 0 32rpx 32rpx; }
 .header-content { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 60rpx; }
-.coach-avatar { width: 160rpx; height: 160rpx; border-radius: 50%; border: 6rpx solid rgba(255,255,255,0.3); margin-bottom: 20rpx; }
+.coach-avatar { width: 160rpx; height: 160rpx; border-radius: 50%; border: 6rpx solid rgba(255,255,255,0.3); margin-bottom: 20rpx; display: flex; align-items: center; justify-content: center; }
+.avatar-bg { background: rgba(255,255,255,0.15); }
+.avatar-text { font-size: 64rpx; font-weight: 600; color: #fff; }
 .coach-name { font-size: 36rpx; font-weight: 600; color: #fff; }
 .coach-position { font-size: 26rpx; color: rgba(255,255,255,0.8); margin-top: 8rpx; }
 .coach-tags { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 20rpx; padding: 0 32rpx; justify-content: center; }
@@ -137,7 +143,13 @@ export default {
 .review-list { display: flex; flex-direction: column; gap: 24rpx; }
 .review-item { padding-bottom: 24rpx; border-bottom: 2rpx solid #F0F0EC; &:last-child { border-bottom: none; padding-bottom: 0; } }
 .review-header { display: flex; align-items: center; margin-bottom: 12rpx; }
-.review-avatar { width: 64rpx; height: 64rpx; border-radius: 50%; flex-shrink: 0; }
+.review-avatar { width: 64rpx; height: 64rpx; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.avatar-bg-sm { display: flex; align-items: center; justify-content: center; }
+.avatar-initial-sm { font-size: 28rpx; color: #fff; font-weight: 600; }
+.bg-1 { background: linear-gradient(135deg, #6B8E7F, #5A7A6B); }
+.bg-2 { background: linear-gradient(135deg, #C4956C, #B08050); }
+.bg-3 { background: linear-gradient(135deg, #8B7AB5, #75649F); }
+.bg-4 { background: linear-gradient(135deg, #5BA882, #4A8E6F); }
 .review-info { flex: 1; margin-left: 16rpx; display: flex; flex-direction: column; .review-name { font-size: 26rpx; font-weight: 500; color: #2D2D2D; } .review-date { font-size: 22rpx; color: #ccc; margin-top: 4rpx; } }
 .review-stars { display: flex; gap: 4rpx; .star { font-size: 24rpx; color: #ddd; &.active { color: #E8A838; } } }
 .review-content { font-size: 26rpx; color: #666; line-height: 1.6; }

@@ -2,8 +2,8 @@
 <template>
   <view class="page-store-detail">
     <!-- 门店封面 -->
-    <view class="store-cover">
-      <image :src="store.thumb" mode="aspectFill" class="cover-img" />
+    <view class="store-cover cover-bg">
+      <text class="cover-emoji">🏠</text>
       <view class="cover-mask"></view>
     </view>
 
@@ -113,7 +113,9 @@ export default {
 <style lang="scss" scoped>
 .page-store-detail { background: #F8F6F3; min-height: 100vh; padding-bottom: 140rpx; }
 
-.store-cover { width: 100%; height: 400rpx; position: relative; overflow: hidden; }
+.store-cover { width: 100%; height: 400rpx; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.cover-bg { background: linear-gradient(135deg, #6B8E7F, #5A7A6B); }
+.cover-emoji { font-size: 120rpx; opacity: 0.2; }
 .cover-img { width: 100%; height: 100%; }
 .cover-mask { position: absolute; bottom: 0; left: 0; right: 0; height: 120rpx; background: linear-gradient(transparent, rgba(0,0,0,0.2)); }
 

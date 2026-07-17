@@ -10,7 +10,9 @@
     <!-- 会员列表 -->
     <view class="member-list" v-if="memberList.length">
       <view class="member-card" v-for="item in memberList" :key="item.member_id" @click="handleViewDetail(item)">
-        <image :src="item.avatar" mode="aspectFill" class="member-avatar" />
+        <view class="member-avatar" :class="'bg-' + ((item.member_id % 4) + 1)">
+          <text class="avatar-text">{{ item.name ? item.name.charAt(0) : '' }}</text>
+        </view>
         <view class="member-info">
           <view class="info-top">
             <text class="member-name">{{ item.name }}</text>
@@ -61,7 +63,12 @@ export default {
 
 .member-list { padding: 0 32rpx; }
 .member-card { display: flex; align-items: center; background: #fff; border-radius: 20rpx; padding: 24rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
-.member-avatar { width: 96rpx; height: 96rpx; border-radius: 50%; flex-shrink: 0; }
+.member-avatar { width: 96rpx; height: 96rpx; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.avatar-text { font-size: 36rpx; font-weight: 600; color: #fff; }
+.bg-1 { background: linear-gradient(135deg, #6B8E7F, #5A7A6B); }
+.bg-2 { background: linear-gradient(135deg, #C4956C, #B08050); }
+.bg-3 { background: linear-gradient(135deg, #8B7AB5, #75649F); }
+.bg-4 { background: linear-gradient(135deg, #5BA882, #4A8E6F); }
 .member-info { flex: 1; margin-left: 20rpx; overflow: hidden; }
 .info-top { display: flex; align-items: center; gap: 12rpx; margin-bottom: 4rpx; }
 .member-name { font-size: 30rpx; font-weight: 600; color: #2D2D2D; }

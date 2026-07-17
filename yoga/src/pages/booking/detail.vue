@@ -2,8 +2,8 @@
 <template>
   <view class="page-course-detail">
     <!-- 课程封面图 -->
-    <view class="course-cover">
-      <image :src="course.coach_avatar" mode="aspectFill" class="cover-img" />
+    <view class="course-cover cover-bg">
+      <text class="cover-emoji">🧘</text>
       <view class="cover-overlay">
         <view class="cover-tag" :class="'type-' + course.course_type">{{ course.course_type_text || '团课' }}</view>
       </view>
@@ -34,7 +34,9 @@
 
     <!-- 教练信息 -->
     <view class="coach-card" @click="handleViewCoach">
-      <image :src="course.coach_avatar" mode="aspectFill" class="coach-avatar" />
+      <view class="coach-avatar coach-avatar-bg">
+        <text class="avatar-initial">{{ course.coach_name ? course.coach_name.charAt(0) : '' }}</text>
+      </view>
       <view class="coach-info">
         <text class="coach-name">{{ course.coach_name }}</text>
         <text class="coach-desc">点击查看教练详情</text>
@@ -119,7 +121,9 @@ export default {
 <style lang="scss" scoped>
 .page-course-detail { background: #F8F6F3; min-height: 100vh; padding-bottom: 140rpx; }
 
-.course-cover { width: 100%; height: 400rpx; position: relative; overflow: hidden; }
+.course-cover { width: 100%; height: 400rpx; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.cover-bg { background: linear-gradient(135deg, #6B8E7F 0%, #5A7A6B 100%); }
+.cover-emoji { font-size: 120rpx; opacity: 0.2; }
 .cover-img { width: 100%; height: 100%; }
 .cover-overlay { position: absolute; top: 24rpx; left: 24rpx; }
 .cover-tag { padding: 8rpx 24rpx; border-radius: 20rpx; font-size: 22rpx; color: #fff;
@@ -143,7 +147,9 @@ export default {
 }
 
 .coach-card { display: flex; align-items: center; margin: 0 32rpx 24rpx; background: #fff; border-radius: 20rpx; padding: 28rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
-.coach-avatar { width: 96rpx; height: 96rpx; border-radius: 50%; flex-shrink: 0; }
+.coach-avatar { width: 96rpx; height: 96rpx; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.coach-avatar-bg { background: linear-gradient(135deg, #6B8E7F, #5A7A6B); }
+.avatar-initial { font-size: 36rpx; font-weight: 600; color: #fff; }
 .coach-info { flex: 1; margin-left: 24rpx; display: flex; flex-direction: column; }
 .coach-name { font-size: 30rpx; font-weight: 600; color: #2D2D2D; }
 .coach-desc { font-size: 24rpx; color: #999; margin-top: 4rpx; }

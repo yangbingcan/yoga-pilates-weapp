@@ -26,7 +26,9 @@
           </view>
           <view class="card-body">
             <view class="body-coach">
-              <image :src="item.coach_avatar" mode="aspectFill" class="coach-avatar" />
+              <view class="coach-avatar coach-avatar-bg">
+                <text class="avatar-initial">{{ item.coach_name ? item.coach_name.charAt(0) : '' }}</text>
+              </view>
               <view class="body-info">
                 <text class="body-name">{{ item.class_name }}</text>
                 <text class="body-coach-name">{{ item.coach_name }}老师</text>
@@ -126,7 +128,9 @@ export default {
 
 .card-body { margin-bottom: 20rpx;
   .body-coach { display: flex; align-items: center; margin-bottom: 12rpx;
-    .coach-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; margin-right: 16rpx; }
+    .coach-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; margin-right: 16rpx; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .coach-avatar-bg { background: linear-gradient(135deg, #6B8E7F, #5A7A6B); }
+    .avatar-initial { font-size: 28rpx; font-weight: 600; color: #fff; }
     .body-info { display: flex; flex-direction: column;
       .body-name { font-size: 30rpx; font-weight: 600; color: #2D2D2D; }
       .body-coach-name { font-size: 24rpx; color: #666; margin-top: 4rpx; }
